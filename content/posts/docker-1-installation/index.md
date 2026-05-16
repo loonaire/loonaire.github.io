@@ -1,5 +1,5 @@
 ---
-title: "Docker: Partie 1 l'installation sur linux"
+title: "Docker partie 1 : l'installation sur linux"
 date: 2026-04-24T20:39:07+02:00
 draft: false
 comment: false

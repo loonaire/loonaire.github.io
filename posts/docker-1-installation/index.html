@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no"><title>Docker: Partie 1 l'installation sur linux - Loonaire Blog</title><meta name=description content="Pourquoi cette série
+<!doctype html><html><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no"><title>Docker partie 1 : l'installation sur linux - Loonaire Blog</title><meta name=description content="Pourquoi cette série
 Ca fait longtemps que je souhaite faire une série d&rsquo;article sur docker, avec mes besoins croissant pour cette techno, j&rsquo;ai décidé d&rsquo;en faire une série et comment l&rsquo;utiliser dans un environnement en prenant en compte l&rsquo;aspect sécurité.
 
 Attention: Ici je ne vais parler que de Docker et non des modules d&rsquo;adaption de podman aux conteneurs Docker par exemple.
@@ -27,7 +27,7 @@ font:fade
 font:fade-10:hover
 font:fade-30.active
 px:8
-transition:150ms;ease-in" href=../../about title>A propos</a></div></div></nav><div class="d:flex flex:column@<=sm pt:90 px:24 jc:center gap:44 word-break:break-word"><div class="max-w:700 w:full box:content-box"><article class="box:border-box pt:32"><header class=mb:32><div class="font:40 font:extrabold">Docker: Partie 1 l'installation sur linux</div><div class="mt:16 f:fade-60"><time>24 avr. 2026</time></div></header><div class="_:where(a):hover{text-decoration-color:fade}
+transition:150ms;ease-in" href=../../about title>A propos</a></div></div></nav><div class="d:flex flex:column@<=sm pt:90 px:24 jc:center gap:44 word-break:break-word"><div class="max-w:700 w:full box:content-box"><article class="box:border-box pt:32"><header class=mb:32><div class="font:40 font:extrabold">Docker partie 1 : l'installation sur linux</div><div class="mt:16 f:fade-60"><time>24 avr. 2026</time></div></header><div class="_:where(a):hover{text-decoration-color:fade}
 _:where(a){text-decoration:2;underline;fade-10;_text-decoration-color:fade-70@dark}
 _:where(blockquote){bl:5;solid;fade-76/.1;_bl:5;solid;fade-34/.1@dark}
 _:where(code){font:90%;_v:middle}
@@ -71,7 +71,7 @@ Le problème est à la fois lié à Golang et à Debian. Ubuntu à moins de prob
 </span></span><span style=display:flex><span>sudo rm /var/run/docker.sock
 </span></span></code></pre></div><p>Il faut installer le packet uidmap pour avoir accès aux outils nécessaires pour la gestion des permissions gid et uid:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>sudo apt install uidmap
 </span></span></code></pre></div><p>Sur Debian et les distributions redhat et leurs dérivées, un script est diponible, il suffit de le lancer:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>/usr/bin/dockerd-rootless-setuptool.sh install
-</span></span></code></pre></div><p>Après le lancement du script, avec la commande ```docker info``, on obtient les lignes suivantes (le context doit être en rootless):</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>Client: Docker Engine - Community
+</span></span></code></pre></div><p>Après le lancement du script, avec la commande <code>docker info</code>, on obtient les lignes suivantes (le context doit être en rootless):</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>Client: Docker Engine - Community
 </span></span><span style=display:flex><span> Version:    29.4.2
 </span></span><span style=display:flex><span> Context:    rootless
 </span></span><span style=display:flex><span> Debug Mode: false

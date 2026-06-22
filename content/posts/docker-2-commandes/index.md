@@ -104,6 +104,13 @@ commande alternative:
 docker container list
 ```
 
+### Voir la consommation en ressource des conteneurs démarrés
+
+Pour afficher la consommation en ressource des conteneurs:
+```sh
+docker container stats
+```
+
 ### Sauvegarder les modifications d'un conteneur
 
 Pour sauvegarde l'état d'un conteneur, il faut le commit (comme git):

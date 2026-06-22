@@ -77,7 +77,7 @@ Sur Debian et les distributions redhat et leurs dérivées, un script est diponi
 /usr/bin/dockerd-rootless-setuptool.sh install
 ```
 
-Après le lancement du script, avec la commande ```docker info``, on obtient les lignes suivantes (le context doit être en rootless):
+Après le lancement du script, avec la commande ``docker info``, on obtient les lignes suivantes (le context doit être en rootless):
 ```sh
 Client: Docker Engine - Community
  Version:    29.4.2

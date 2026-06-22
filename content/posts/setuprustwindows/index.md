@@ -12,25 +12,28 @@ Ma solution utilise donc MSYS2 pour fonctionner, avant de continuer je précise 
 Comme logiciel prérequis il faut VSCode ou un de ses forks, l'extension Rust officielle pour VSCode Rust-analyzer ([lien](https://rust-analyzer.github.io/)) et le logiciel MSYS2 ([lien](https://www.msys2.org/)) qui permet d'avoir accès a des commandes linux et des outils de compilations libres sous windows. MSYS2 permet également de mettre simplement à jour les outils qu'il installe grâce au gestionnaire de paquet pacman qui est celui d'archlinux.  
 
 
-> Pour la suite, j'utilise le dépot mingw64 de MSYS2, si vous souhaitez utiliser un autre dépot, vous devrez modifier mingw64 par le nom du dépot souhaité, j'utilise également l'emplacement d'installation par défaut de MSYS2 qui est C:.  
+> UPDATE 06/2026 : Les depots mingw64 ne sont plus maintenu par msys2. Il est conseillé de passer par le dépot UCRT64 ou CLANG64
+
+> Pour la suite, j'utilise le dépot UCRT64 de MSYS2, si vous souhaitez utiliser un autre dépot, vous devrez modifier UCRT64 par le nom du dépot souhaité, j'utilise également l'emplacement d'installation par défaut de MSYS2 qui est C:. Les dépots utilisés peuvent être activés dans /etc/pacman.conf, penser à faire un ``pacman -Sy`` après modficiation de ce fichier!
 
 Pour commencer, sur MSYS2, on commence par mettre à jour la base de données des paquets et on installe les paquets nécessaires:
 ```sh
 pacman -Syyuu
-pacman -S mingw-w64-x86_64-toolchain
+pacman -S mingw-w64-ucrt-x86_64-toolchain
 pacman -S build-devel
-pacman -S mingw-w64-x86_64-rust 
+pacman -S mingw-w64-ucrt-x86_64-rust 
 ```
 
-Ensuite, sur VSCode il faut isntaller l'extension Rust-analyzer si elle n'est pas installée et ouvrir le fichier utilisateur settings.json à l'aide du raccourci ***ctrl+maj+p*** puis taper ***settings.json*** et choisir ***Open User Settings (JSON)***. Il faudra ajouter les lignes suivantes avant la dernière accolade du fichier:  
-Pour ajotuer le terminal MSYS2 dans VSCode:  
+Ensuite, sur VSCode il faut isntaller l'extension Rust-analyzer si elle n'est pas installée et ouvrir le fichier utilisateur settings.json à l'aide du raccourci ***ctrl+maj+p*** puis taper ***settings.json*** et choisir ***Open User Settings (JSON)***. Il faudra ajouter les lignes suivantes avant la dernière accolade du fichier.
+
+Pour ajouter le terminal MSYS2 dans VSCode:  
 ```json
     "terminal.integrated.profiles.windows": {
         "MSYS2 Bash": {
             "path": "C:\\msys64\\usr\\bin\\bash.exe",
             "args": ["--login", "-i"],
             "env": {
-                "MSYSTEM": "MINGW64",
+                "MSYSTEM": "UCRT64",
                 "CHERE_INVOKING": "1",
                 "MSYS2_PATH_TYPE": "inherit"
             }
@@ -39,9 +42,10 @@ Pour ajotuer le terminal MSYS2 dans VSCode:
 ```  
 Pour rendre fonctionnelle l'extension rust-analyzer avec notre installation de rust, il faut ajouter les lignes suivantes (toujours avant la dernière accolade du fichier):  
 ```json
-    "rust-analyzer.server.path": "C:\\msys64\\mingw64\\bin\\rust-analyzer.exe",
+    "rust-analyzer.server.path": "C:\\msys64\\ucrt64\\bin\\rust-analyzer.exe",
     "rust-analyzer.checkOnSave.enable" : true,
     "rust-analyzer.checkOnSave.features" : "all",
+    "rust-analyzer.runnables.command": "C:/msys64/ucrt64/bin/cargo.exe",
 ```
 
 Désormais, il sera possible d'ouvrir depuis VSCode un terminal MSYS2 et rust-analyzer sera fonctionnelle dans VSCode avec MSYS2 et sans avoir besoin des outils Visual Studio Build Tools. A titre d'information, mon installation de MSYS2 pèse environ 2.7Go et est totalement indépendante du système.  

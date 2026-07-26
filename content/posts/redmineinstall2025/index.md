@@ -220,12 +220,12 @@ bundle install
 
 On génère le secret de l'installation:
 ```sh
-bundle exec rake generate_secret_token
+bin/rails generate_secret_token
 ```
 
 On génère la base de données:
 ```sh
-bundle exec rake db:migrate RAILS_ENV=production
+bin/rails db:migrate RAILS_ENV=production
 ```
 
 quitter la session de redmine
@@ -332,21 +332,21 @@ bundle install
 
 Regénération du secret:
 ```sh
-bundle exec rake generate_secret_token
+bin/rails generate_secret_token
 ```
 
 Migration de la base de données:
 ```sh
-bundle exec rake db:migrate RAILS_ENV=production 
+bin/rails db:migrate RAILS_ENV=production 
 ```
 Si des plugins sont installés:
 ```sh
-bundle exec rake redmine:plugins:migrate RAILS_ENV=production
+bin/rails redmine:plugins:migrate RAILS_ENV=production
 ```
 
 Nettoyage du cache:
 ```sh
-bundle exec rake tmp:cache:clear RAILS_ENV=production
+bin/rails tmp:cache:clear RAILS_ENV=production
 ```
 
 Relancer le serveur apache:
@@ -354,6 +354,10 @@ Relancer le serveur apache:
 systemctl start apache2
 ```
 
+
+## Note
+
+A partir de redmine 7, la doc change: ``bundle exec rake`` est remplacé par ``bin/rails``
 
 ## Sources
 

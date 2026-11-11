@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no"><title>Mise en place de Certbot sur Debian et nginx - Loonaire Blog</title><meta name=description content="Maintenant que j&rsquo;ai un nom de domaine, un vps et du temps, je vais faire un petit article pour le déploiement de certbot sur linux. Mon infra est en debian + nginx. Je n&rsquo;ai pas de linux de Redhat mais le procédé est similaire. Je vais pour le moment demander des certificats pour chaque domaine à let&rsquo;s encrypt, un certificat wildcard serait intéressant mais comme mon infra est sur plusieurs serveurs il faut envoyer le certificat manuellement sur chaque serveur ou faire un script, certbot sur chaque serveur est plus rapide."><meta name=author content="Loonaire"><link href=https://unpkg.com/@master/normal.css rel=stylesheet><script src=https://unpkg.com/@master/style@1.5.0></script><script src=https://unpkg.com/@master/styles@1.13.0></script><script src=https://unpkg.com/master-styles-group></script><script src=https://unpkg.com/themes.js></script><script>window.themes=window.themes||new window.Themes</script><style>:root{--font-sans:"Inter var", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif, Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji}</style></head><body class="bg:fade-84@dark font:fade-16@dark font:sans"><nav class="w:full h:90 fixed bg:fade-84/.95@dark bg:white z:1000"><div class="h:full
+w:full
+max-w:1200
+mx:auto
+px:32
+d:flex
+align-items:center"><div><a href=../../ class="mr-3 font:extralight">Loonaire Blog</a></div><div class=ml:auto><a class="font:semibold
+font:fade
+font:fade-10:hover
+font:fade-30.active
+px:8
+transition:150ms;ease-in" href=../../posts/ title>Articles</a>
+<a class="font:semibold
+font:fade
+font:fade-10:hover
+font:fade-30.active
+px:8
+transition:150ms;ease-in" href=../../other/ title>Autre contenu</a>
+<a class="font:semibold
+font:fade
+font:fade-10:hover
+font:fade-30.active
+px:8
+transition:150ms;ease-in" href=../../about title>A propos</a></div></div></nav><div class="d:flex flex:column@<=sm pt:90 px:24 jc:center gap:44 word-break:break-word"><div class="max-w:700 w:full box:content-box"><article class="box:border-box pt:32"><header class=mb:32><div class="font:40 font:extrabold">Mise en place de Certbot sur Debian et nginx</div><div class="mt:16 f:fade-60"><time>11 nov. 2026</time></div></header><div class="_:where(a):hover{text-decoration-color:fade}
+_:where(a){text-decoration:2;underline;fade-10;_text-decoration-color:fade-70@dark}
+_:where(blockquote){bl:5;solid;fade-76/.1;_bl:5;solid;fade-34/.1@dark}
+_:where(code){font:90%;_v:middle}
+_:where(code:not(.highlight_*,pre_*)){p:2;6;_r:4}
+_:where(del){text-decoration:1;line-through;fade-68;_text-decoration-color:red-64@dark}
+_:where(figcaption){text:14;_p:10;20;0;_width:fit;_mx:auto;_font:fade-56;_font:fade-57@dark}
+_:where(h1){font:40;_font:extrabold}
+_:where(h1,h2,h3)+:where(h1,h2,h3){mt:.5em}
+_:where(h1,h2,h3,h4,h5,h6){mt:2em}
+_:where(h2){mb:1em;_font:32}
+_:where(h3){font:24}
+_:where(h4){font:20}
+_:where(h5){font:16}
+_:where(h6){font:14}
+_:where(li)::marker{font:fade-44;_font:fade-68@dark}
+_:where(li){pl:.375em}
+_:where(mark){text-decoration:1;underline;#fce016;_bg:transparent;_text-decoration-color:rgb(252;224;22/.5)@dark}
+_:where(p,li){font:fade-76;_font:16;_line-height:1.65;_font:fade-34@dark}
+_:where(p,pre,blockquote,figure,ul,ol,table){my:1.125em}
+>:first-child{mt:0!}
+_:where(pre){p:20;_r:8;_overflow:auto}
+_:where(pre,code:not(.highlight_*)){bg:fade-2;_bg:fade-92!@dark}
+_:where(strong,b,a,code:not(.highlight_*),mark,del){font:fade-92;_font:fade-12@dark}
+_:where(table){width:full;_border-spacing:0}
+_:where(td){v:baseline}
+_:where(td,th):first-child{pl:0}
+_:where(td,th):last-child{pr:0}
+_:where(td,th){bb:1;solid;fade-92/.06;_p:6;_b:fade-4/.04@dark}
+_:where(th){font:fade-78;_font:14;_text:left;_font:fade-12@dark}
+_:where(th,p_code,li_code,a,mark){font:semibold;_font:medium@dark}
+_:where(ul){list-style-type:disc}
+_:where(ul,ol,blockquote){pl:1.5em}
+_:where(video,img){max-width:full}
+_:where(a,mark){text-underline-offset:3}
+_:where(hr){h:2;_bg:fade-10;_bg:fade-70@dark;_my:3em}"><p>Maintenant que j&rsquo;ai un nom de domaine, un vps et du temps, je vais faire un petit article pour le déploiement de certbot sur linux. Mon infra est en debian + nginx. Je n&rsquo;ai pas de linux de Redhat mais le procédé est similaire. Je vais pour le moment demander des certificats pour chaque domaine à let&rsquo;s encrypt, un certificat wildcard serait intéressant mais comme mon infra est sur plusieurs serveurs il faut envoyer le certificat manuellement sur chaque serveur ou faire un script, certbot sur chaque serveur est plus rapide.</p><h2 id=installation-sous-debian>Installation sous Debian</h2><blockquote><p>Les commandes certbot <strong>doivent</strong> être exectuées en tant qu&rsquo;utilisateur root</p></blockquote><h3 id=installation>Installation</h3><p>On commence par installer le module python de certbot:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>apt install certbot python3-certbot-nginx
+</span></span></code></pre></div><p>Pour vérifier l&rsquo;état de l&rsquo;installation et la version de certbot installée:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span> certbot --version
+</span></span></code></pre></div><blockquote><p>Pour la commande suivante, la liste des sites actif sur nginx peux être obtenu avec la commande suivante en tant que root: <code>nginx -T</code> et la regex suivante pour n&rsquo;avoir que les server_name: ``nginx -T | grep &ldquo;^[^#].*server_name "</p></blockquote><p>Ici, je vais mettre en place le sous domaine <code>barcode.loonaire.fr</code>:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>certbot --nginx -d barcode.loonaire.fr
+</span></span></code></pre></div><p>La commande va demander un certitifcat pour barcode.loonaire.fr et en indiquant l&rsquo;option &ndash;nginx, la configuration nginx va être modifiée pour prendre en compte le certificat.</p><p>Au moment de la mise en place, le programme demande une adresse mail puis si on souhaite que l&rsquo;adresse mail soit partagée. Ensuite le certificat se mettra automatiquement en place.</p><h3 id=renouvellement-automatique-de-certificat>Renouvellement automatique de certificat</h3><p>Pour vérifier que le certificat peux se renouveler, on peux utiliser la commande:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>certbot renew --dry-run
+</span></span></code></pre></div><p>Vérifier le timer et savoir quand certbot fera une vérification et renouvellement de certificat si besoin :</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-sh data-lang=sh><span style=display:flex><span>systemctl status certbot.time
+</span></span></code></pre></div></div></article><footer class=py:24><div class="f:fade-30 f:14 mb:8">copyright ©Loonaire</div><div class="f:fade-60 f:12">Theme <a class=f:bold href=https://github.com/serkodev/holy _target=_blank>Holy</a></div></footer></div></div></body></html>

@@ -354,7 +354,7 @@ Persistent=true
 
 On redémarre le service:
 ```sh
-systemctl edit apt-daily.timer
+systemctl restart apt-daily.timer
 ```
 
 On change maintenat le apt daily:

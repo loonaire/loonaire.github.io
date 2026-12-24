@@ -1,0 +1,75 @@
+<!doctype html><html><head><meta charset=utf-8><meta http-equiv=X-UA-Compatible content="IE=edge"><meta name=viewport content="width=device-width,initial-scale=1,shrink-to-fit=no"><title>Python: Utiliser UV pour la gestion des environnements sous windows - Loonaire Blog</title><meta name=description content="Il y a quelques mois, on m&rsquo;a vaguement parlé de uv pour la gestion des projets python, j&rsquo;avais déja entendu parlé d&rsquo;uv mais sans m&rsquo;y intéresser cependant avec mes besoins sur pyinfra j&rsquo;ai décidé d&rsquo;essayer uv et&mldr; c&rsquo;est une super surprise! Pour windows en tout cas.
+
+Il n&rsquo;y aura pour le moment aucune configuration pour linux, n&rsquo;ayant pas encore expérimenté uv sur ce système
+
+La problématique de l&rsquo;installation de pyhton sur windows
+Pour commencer, un bref résumé de l&rsquo;état actuel de l&rsquo;installation de python sur windows:"><meta name=author content="Loonaire"><link href=https://unpkg.com/@master/normal.css rel=stylesheet><script src=https://unpkg.com/@master/style@1.5.0></script><script src=https://unpkg.com/@master/styles@1.13.0></script><script src=https://unpkg.com/master-styles-group></script><script src=https://unpkg.com/themes.js></script><script>window.themes=window.themes||new window.Themes</script><style>:root{--font-sans:"Inter var",ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji}</style></head><body class="bg:fade-84@dark font:fade-16@dark font:sans"><nav class="w:full h:90 fixed bg:fade-84/.95@dark bg:white z:1000"><div class="h:full
+w:full
+max-w:1200
+mx:auto
+px:32
+d:flex
+align-items:center"><div><a href=../../ class="mr-3 font:extralight">Loonaire Blog</a></div><div class=ml:auto><a class="font:semibold
+font:fade
+font:fade-10:hover
+font:fade-30.active
+px:8
+transition:150ms;ease-in" href=../../posts/ title>Articles</a>
+<a class="font:semibold
+font:fade
+font:fade-10:hover
+font:fade-30.active
+px:8
+transition:150ms;ease-in" href=../../other/ title>Autre contenu</a>
+<a class="font:semibold
+font:fade
+font:fade-10:hover
+font:fade-30.active
+px:8
+transition:150ms;ease-in" href=../../about title>A propos</a></div></div></nav><div class="d:flex flex:column@<=sm pt:90 px:24 jc:center gap:44 word-break:break-word"><div class="max-w:700 w:full box:content-box"><article class="box:border-box pt:32"><header class=mb:32><div class="font:40 font:extrabold">Python: Utiliser UV pour la gestion des environnements sous windows</div><div class="mt:16 f:fade-60"><time>20 déc. 2026</time></div></header><div class="_:where(a):hover{text-decoration-color:fade}
+_:where(a){text-decoration:2;underline;fade-10;_text-decoration-color:fade-70@dark}
+_:where(blockquote){bl:5;solid;fade-76/.1;_bl:5;solid;fade-34/.1@dark}
+_:where(code){font:90%;_v:middle}
+_:where(code:not(.highlight_*,pre_*)){p:2;6;_r:4}
+_:where(del){text-decoration:1;line-through;fade-68;_text-decoration-color:red-64@dark}
+_:where(figcaption){text:14;_p:10;20;0;_width:fit;_mx:auto;_font:fade-56;_font:fade-57@dark}
+_:where(h1){font:40;_font:extrabold}
+_:where(h1,h2,h3)+:where(h1,h2,h3){mt:.5em}
+_:where(h1,h2,h3,h4,h5,h6){mt:2em}
+_:where(h2){mb:1em;_font:32}
+_:where(h3){font:24}
+_:where(h4){font:20}
+_:where(h5){font:16}
+_:where(h6){font:14}
+_:where(li)::marker{font:fade-44;_font:fade-68@dark}
+_:where(li){pl:.375em}
+_:where(mark){text-decoration:1;underline;#fce016;_bg:transparent;_text-decoration-color:rgb(252;224;22/.5)@dark}
+_:where(p,li){font:fade-76;_font:16;_line-height:1.65;_font:fade-34@dark}
+_:where(p,pre,blockquote,figure,ul,ol,table){my:1.125em}
+>:first-child{mt:0!}
+_:where(pre){p:20;_r:8;_overflow:auto}
+_:where(pre,code:not(.highlight_*)){bg:fade-2;_bg:fade-92!@dark}
+_:where(strong,b,a,code:not(.highlight_*),mark,del){font:fade-92;_font:fade-12@dark}
+_:where(table){width:full;_border-spacing:0}
+_:where(td){v:baseline}
+_:where(td,th):first-child{pl:0}
+_:where(td,th):last-child{pr:0}
+_:where(td,th){bb:1;solid;fade-92/.06;_p:6;_b:fade-4/.04@dark}
+_:where(th){font:fade-78;_font:14;_text:left;_font:fade-12@dark}
+_:where(th,p_code,li_code,a,mark){font:semibold;_font:medium@dark}
+_:where(ul){list-style-type:disc}
+_:where(ul,ol,blockquote){pl:1.5em}
+_:where(video,img){max-width:full}
+_:where(a,mark){text-underline-offset:3}
+_:where(hr){h:2;_bg:fade-10;_bg:fade-70@dark;_my:3em}"><p>Il y a quelques mois, on m&rsquo;a vaguement parlé de uv pour la gestion des projets python, j&rsquo;avais déja entendu parlé d&rsquo;uv mais sans m&rsquo;y intéresser cependant avec mes besoins sur pyinfra j&rsquo;ai décidé d&rsquo;essayer uv et&mldr; c&rsquo;est une super surprise! Pour windows en tout cas.</p><blockquote><p>Il n&rsquo;y aura pour le moment aucune configuration pour linux, n&rsquo;ayant pas encore expérimenté uv sur ce système</p></blockquote><h2 id=la-problématique-de-linstallation-de-pyhton-sur-windows>La problématique de l&rsquo;installation de pyhton sur windows</h2><p>Pour commencer, un bref résumé de l&rsquo;état actuel de l&rsquo;installation de python sur windows:</p><ul><li>On a l&rsquo;installation &ldquo;à l&rsquo;ancienne&rdquo;, avec un fichier .exe ou msi qui installe une version précise de python, pour chaque version supérieure il faut réinstaller python en téléchargeant python sur le site officiel puis en executant l&rsquo;installation.</li><li>L&rsquo;autre moyen est de passer par le python manager &ldquo;moderne&rdquo;, il s&rsquo;agit d&rsquo;un msix qui installe le launcher et python avec le même problème que l&rsquo;ancienne version: pas de mise à jour automatique</li></ul><p>Au dela de ca, le principe de dépendance:</p><ul><li>Sur windows python installe pip et tout peux être faire sans venv ce qui crée facilement des conflits si on ne connais pas</li><li>Sur linux c&rsquo;est pareil: certains paquets sont chargés via pip, d&rsquo;autres via le système de paquet du système: il faut mieux utiliser les venv</li></ul><p>Les venv c&rsquo;est bien maiiiiiiiiiiis rien ne nous indique de les utiliser, pourtant c&rsquo;est tellement pratique pour la gestion des dépendances, tout est en local dans le projet: executable python, dépendances&mldr; Le projet et ses dépendances devient donc facilement reproductible. Il faut également noter que l&rsquo;entrée dans le venv doit être faite à chaque ouverture de terminal&mldr; bref sans IDE c&rsquo;est galère. Et c&rsquo;est ici qu&rsquo;uv entre en jeux.</p><h2 id=un-outil-pour-dominer-lécosystème>Un outil pour dominer l&rsquo;écosystème</h2><p>UV permet de multiple choses:</p><ul><li>Gérer l&rsquo;installation de python (et automatiser ses mises à jours)</li><li>Crée un projet python avec initialisation de dépot git et préparation des fichiers de base</li><li>Gérer les dépendances python installées</li><li>Gérer les venv</li></ul><h2 id=installer-uv>Installer uv</h2><p>Je n&rsquo;aime pas la manière indiquée sur le site officiel avec le <code>| bash</code> ou <code>| iex</code></p><p>Sous linux, sur archlinux il existe un package python-uv, UTILISEZ LE. Pour les autres distributions il faut passer par pip ou utiliser la manière officielle.</p><p>Sous Windows, on peux passer par winget avec la commande:</p><blockquote><p>Avant d&rsquo;effectuer l&rsquo;installation, désinstaller les versions de python natives déja installées</p></blockquote><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none><code class=language-cmd data-lang=cmd><span style=display:flex><span>winget install -e -i --id astral-sh.uv
+</span></span></code></pre></div><h2 id=windows-installer-python-configurer-uv>Windows: Installer python Configurer uv</h2><p>Maintenant que uv est installé, nous pouvons installer python pour l&rsquo;utiliser via uv:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none><code class=language-cmd data-lang=cmd><span style=display:flex><span>uv python install 3.15 --default --preview
+</span></span></code></pre></div><p>Note: Pour mettre à jour la version de python installée dans le futur:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none><code class=language-cmd data-lang=cmd><span style=display:flex><span>uv python upgrade
+</span></span></code></pre></div><p>Maintenant il faut lancer un terminal et lancer la commande <code>python --version</code>
+Si elle n&rsquo;est pas reconnue, ou si la version n&rsquo;est pas la bonne, il faut ajouter au PATH l&rsquo;emplacement d&rsquo;installation de python par uv avec la commande:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none><code class=language-cmd data-lang=cmd><span style=display:flex><span>uv python update-shell
+</span></span></code></pre></div><blockquote><p>Attention si MSYS2 est présent dans le PATH, il faut que MSYS2 soit dans l&rsquo;environnement utilisateur ET que la variable d&rsquo;uv (~/.local/bin) soit au dessus de celle de MSYS2.</p></blockquote><h2 id=gérer-un-projet-avec-uv>Gérer un projet avec uv</h2><p>Pour crée un projet, on utilise la commande:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none><code class=language-cmd data-lang=cmd><span style=display:flex><span>uv init mon-projet --no-package
+</span></span></code></pre></div><p>Note sur l&rsquo;argument <code>--no-package</code>: Cette option sert à éviter la création d&rsquo;un dossier <code>src</code> dans le projet. Ce dossier ne sert que si vous souhaitez créer un package.</p><p>Voici la liste des options disponible :</p><table><thead><tr><th>Option</th><th>Effet</th></tr></thead><tbody><tr><td><code>--bare</code></td><td>Ne crée qu&rsquo;un <code>pyproject.toml</code> minimal</td></tr><tr><td><code>--app</code> / <code>--lib</code></td><td>Force le type projet (application ou bibliothèque)</td></tr><tr><td><code>--no-package</code></td><td>Ne crée pas de package dans le projet</td></tr><tr><td><code>--python 3.12</code></td><td>Épingle une version de Python précise</td></tr><tr><td><code>--build-backend hatch|flit|pdm|...</code></td><td>Choisir le backend de build</td></tr><tr><td><code>--no-readme</code></td><td>Ne pas créer <code>README.md</code></td></tr><tr><td><code>--no-pin-python</code></td><td>Ne pas créer <code>.python-version</code></td></tr><tr><td><code>--vcs git|none</code></td><td>Initialiser (ou non) le dépôt Git</td></tr></tbody></table><h2 id=gérer-les-dépendances-du-projet>Gérer les dépendances du projet</h2><blockquote><p>Les commandes sont à lancer dans un terminal ouvert dans le dossier du projet, le fichier uv.lock sera automatiquement mis à jour</p></blockquote><h2 id=ajouter-une-dépendance-au-projet>Ajouter une dépendance au projet</h2><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none><code class=language-cmd data-lang=cmd><span style=display:flex><span>uv add &lt;Nom de la dépendance&gt;
+</span></span></code></pre></div><h2 id=retirer-une-dépendance-au-projet>Retirer une dépendance au projet</h2><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none><code class=language-cmd data-lang=cmd><span style=display:flex><span>uv remove &lt;nom de la dépendance&gt;
+</span></span></code></pre></div><h2 id=synchroniser-les-dépendances-du-projet>Synchroniser les dépendances du projet</h2><p>Pour synchroniser les dépendances du projet (retirer les dépendances inutiles, ajouter celles qui sont utilisées&mldr;):</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none><code class=language-cmd data-lang=cmd><span style=display:flex><span>uv sync
+</span></span></code></pre></div><h2 id=installer-les-dépendances>Installer les dépendances</h2><p>Pour installer les dépendances, il faut utiliser la commande:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none><code class=language-cmd data-lang=cmd><span style=display:flex><span>uv lock
+</span></span></code></pre></div><h2 id=lancer-un-script-python-avec-uv>Lancer un script python avec uv</h2><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;tab-size:4;-webkit-text-size-adjust:none><code class=language-cmd data-lang=cmd><span style=display:flex><span>uv run script-python.py 
+</span></span></code></pre></div><h2 id=pour-aller-plus-loin>Pour aller plus loin</h2><p>La doc de uv est très fournie et accesible <a href=https://pydevtools.com/handbook/reference/uv/>via ce lien</a></p></div></article><footer class=py:24><div class="f:fade-30 f:14 mb:8">copyright ©Loonaire</div><div class="f:fade-60 f:12">Theme <a class=f:bold href=https://github.com/serkodev/holy _target=_blank>Holy</a></div></footer></div></div></body></html>

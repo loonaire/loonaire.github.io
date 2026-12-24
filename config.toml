@@ -1,7 +1,6 @@
 baseurl      = "https://loonaire.github.io/"
 title        = "Loonaire Blog"
 author 		 = "Loonaire"
-languageCode = "fr-fr"
 theme        = "holy"
 canonifyURLs = true
 relativeURLs = true
